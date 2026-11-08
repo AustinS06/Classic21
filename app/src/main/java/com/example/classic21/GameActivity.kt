@@ -1,11 +1,13 @@
 package com.example.classic21
 
 import android.content.Context
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
 class GameActivity : AppCompatActivity() {
 
@@ -30,12 +32,13 @@ class GameActivity : AppCompatActivity() {
     private var gameOver = false
 
     data class Card(val rank: String, val suit: String) {
-        fun display(): String = "[ $rank$suit ]"
+        fun display(): String = "$rank$suit"
         fun value(): Int = when (rank) {
             "A" -> 11
             "K", "Q", "J" -> 10
             else -> rank.toInt()
         }
+        fun isRed(): Boolean = suit == "♥" || suit == "♦"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,7 +78,6 @@ class GameActivity : AppCompatActivity() {
         playerHand.clear()
         dealerHand.clear()
 
-        // Deal two cards each
         playerHand.add(drawCard())
         dealerHand.add(drawCard())
         playerHand.add(drawCard())
@@ -90,14 +92,13 @@ class GameActivity : AppCompatActivity() {
         updateUI(hideDealer = true)
 
         if (handValue(playerHand) > 21) {
-            endHand("Bust! You lose.")
-            saveResult(won = false)
+            endHand("Bust! You lose.", won = false)
         }
     }
 
     private fun onStand() {
         if (gameOver) return
-        // Dealer plays
+
         while (handValue(dealerHand) < 17) {
             dealerHand.add(drawCard())
         }
@@ -107,29 +108,30 @@ class GameActivity : AppCompatActivity() {
         val dealerVal = handValue(dealerHand)
 
         when {
-            dealerVal > 21 -> {
-                endHand("Dealer busts! You win!")
-                saveResult(won = true)
-            }
-            playerVal > dealerVal -> {
-                endHand("You win!")
-                saveResult(won = true)
-            }
-            playerVal < dealerVal -> {
-                endHand("You lose.")
-                saveResult(won = false)
-            }
-            else -> {
-                endHand("Push!")
-                // no win/loss change on push
-            }
+            dealerVal > 21 -> endHand("Dealer busts! You win!", won = true)
+            playerVal > dealerVal -> endHand("You win!", won = true)
+            playerVal < dealerVal -> endHand("You lose.", won = false)
+            else -> endHand("Push!", won = null)
         }
     }
 
-    private fun endHand(message: String) {
+    private fun endHand(message: String, won: Boolean?) {
         gameOver = true
         tvResult.text = message
         tvResult.visibility = View.VISIBLE
+
+        when (won) {
+            true -> {
+                tvResult.setTextColor(ContextCompat.getColor(this, R.color.result_green))
+                saveResult(won = true)
+            }
+            false -> {
+                tvResult.setTextColor(ContextCompat.getColor(this, R.color.result_red))
+                saveResult(won = false)
+            }
+            null -> tvResult.setTextColor(ContextCompat.getColor(this, R.color.gold))
+        }
+
         btnHit.isEnabled = false
         btnStand.isEnabled = false
         btnNewHand.visibility = View.VISIBLE
@@ -137,18 +139,21 @@ class GameActivity : AppCompatActivity() {
         updateScoreDisplay()
     }
 
+    private fun formatHand(hand: List<Card>): String {
+        return hand.joinToString("   ") { "【 ${it.display()} 】" }
+    }
+
     private fun updateUI(hideDealer: Boolean) {
-        // Player
-        tvPlayerCards.text = playerHand.joinToString("  ") { it.display() }
+        tvPlayerCards.text = formatHand(playerHand)
         tvPlayerTotal.text = "Total: ${handValue(playerHand)}"
 
-        // Dealer
         if (hideDealer && dealerHand.isNotEmpty()) {
-            val visible = dealerHand.drop(1).joinToString("  ") { it.display() }
-            tvDealerCards.text = "[ ? ]  $visible"
+            val rest = dealerHand.drop(1)
+            val restText = if (rest.isEmpty()) "" else "   " + rest.joinToString("   ") { "【 ${it.display()} 】" }
+            tvDealerCards.text = "【 ? 】$restText"
             tvDealerTotal.text = "Total: ?"
         } else {
-            tvDealerCards.text = dealerHand.joinToString("  ") { it.display() }
+            tvDealerCards.text = formatHand(dealerHand)
             tvDealerTotal.text = "Total: ${handValue(dealerHand)}"
         }
     }
@@ -188,7 +193,7 @@ class GameActivity : AppCompatActivity() {
 
     private fun updateScoreDisplay() {
         val prefs = getSharedPreferences("blackjack_prefs", Context.MODE_PRIVATE)
-        tvWins.text = "Wins: ${prefs.getInt("wins", 0)}"
-        tvLosses.text = "Losses: ${prefs.getInt("losses", 0)}"
+        tvWins.text = getString(R.string.wins_format, prefs.getInt("wins", 0))
+        tvLosses.text = getString(R.string.losses_format, prefs.getInt("losses", 0))
     }
 }

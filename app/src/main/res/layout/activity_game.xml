@@ -13,166 +13,137 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingBottom="8dp">
+        android:paddingBottom="10dp">
 
         <TextView
             android:id="@+id/tvWins"
+            style="@style/ScoreText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="24dp"
-            android:text="Wins: 0"
-            android:textColor="@color/gold"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_marginEnd="28dp"
+            android:text="Wins: 0" />
 
         <TextView
             android:id="@+id/tvLosses"
+            style="@style/ScoreText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Losses: 0"
-            android:textColor="@color/gold"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:text="Losses: 0" />
     </LinearLayout>
 
-    <!-- Dealer section -->
+    <!-- Dealer -->
     <TextView
+        style="@style/SectionLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/dealer"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:text="@string/dealer" />
 
     <TextView
         android:id="@+id/tvDealerCards"
+        style="@style/CardHandText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:background="@color/dark_green"
-        android:gravity="center"
-        android:minHeight="70dp"
-        android:padding="12dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_card_area"
         android:text="[ ? ]  [ A♥ ]"
-        android:textColor="@color/white"
-        android:textSize="20sp" />
+        android:textColor="@color/white" />
 
     <TextView
         android:id="@+id/tvDealerTotal"
+        style="@style/TotalText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Total: ?"
-        android:textColor="@color/light_gold"
-        android:textSize="16sp" />
+        android:text="Total: ?" />
 
-    <!-- Spacer -->
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Result message -->
+    <!-- Result -->
     <TextView
         android:id="@+id/tvResult"
+        style="@style/ResultText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
+        android:background="@drawable/bg_result"
+        android:padding="12dp"
         android:text=""
         android:textColor="@color/gold"
-        android:textSize="28sp"
-        android:textStyle="bold"
         android:visibility="gone" />
 
-    <!-- Spacer -->
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Player section -->
+    <!-- Player -->
     <TextView
+        style="@style/SectionLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/player"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:text="@string/player" />
 
     <TextView
         android:id="@+id/tvPlayerCards"
+        style="@style/CardHandText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:background="@color/dark_green"
-        android:gravity="center"
-        android:minHeight="70dp"
-        android:padding="12dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_card_area"
         android:text="[ 10♠ ]  [ 7♦ ]"
-        android:textColor="@color/white"
-        android:textSize="20sp" />
+        android:textColor="@color/white" />
 
     <TextView
         android:id="@+id/tvPlayerTotal"
+        style="@style/TotalText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Total: 17"
-        android:textColor="@color/light_gold"
-        android:textSize="16sp" />
+        android:text="Total: 17" />
 
-    <!-- Buttons -->
+    <!-- Action buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:gravity="center"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/btnHit"
+            style="@style/ActionButtonHit"
             android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_marginEnd="12dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/button_blue"
-            android:text="@string/hit"
-            android:textColor="@color/white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="@string/hit" />
 
         <Button
             android:id="@+id/btnStand"
+            style="@style/ActionButtonStand"
             android:layout_width="0dp"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/button_red"
-            android:text="@string/stand"
-            android:textColor="@color/white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="@string/stand" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btnNewHand"
+        style="@style/PrimaryButton"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:backgroundTint="@color/gold"
         android:text="@string/new_hand"
-        android:textColor="@color/dark_green"
-        android:textSize="18sp"
-        android:textStyle="bold"
         android:visibility="gone" />
 
     <Button
         android:id="@+id/btnBackToMenu"
+        style="@style/GhostButton"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:backgroundTint="@color/button_gray"
-        android:text="Back to Menu"
-        android:textColor="@color/white"
-        android:textSize="14sp" />
+        android:text="@string/back_to_menu" />
 
 </LinearLayout>

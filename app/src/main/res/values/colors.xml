@@ -6,8 +6,13 @@
     <color name="dark_green">#FF084C38</color>
     <color name="gold">#FFFFD700</color>
     <color name="light_gold">#FFFFE066</color>
-    <color name="card_bg">#FFF5F5F5</color>
+    <color name="card_bg">#FFFFFFF8</color>
+    <color name="card_red">#FFC0392B</color>
+    <color name="card_black">#FF1A1A1A</color>
     <color name="button_red">#FFC0392B</color>
     <color name="button_blue">#FF2980B9</color>
-    <color name="button_gray">#FF7F8C8D</color>
+    <color name="button_gray">#FF5D6D7E</color>
+    <color name="button_dark">#FF1C2833</color>
+    <color name="result_green">#FF27AE60</color>
+    <color name="result_red">#FFE74C3C</color>
 </resources>
