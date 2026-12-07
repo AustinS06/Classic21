@@ -8,9 +8,6 @@ class RulesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_rules)
-
-        findViewById<Button>(R.id.btnBack).setOnClickListener {
-            finish()
-        }
+        findViewById<Button>(R.id.btnBack).setOnClickListener { finish() }
     }
 }
