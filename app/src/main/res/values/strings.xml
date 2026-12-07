@@ -3,16 +3,25 @@
     <string name="app_name">21 Classic</string>
     <string name="play">Play</string>
     <string name="rules">How to Play</string>
+    <string name="about">About</string>
     <string name="hit">Hit</string>
     <string name="stand">Stand</string>
     <string name="new_hand">New Hand</string>
     <string name="back">Back</string>
+    <string name="back_to_menu">Menu</string>
     <string name="dealer">Dealer</string>
     <string name="player">You</string>
     <string name="wins_format">Wins: %1$d</string>
     <string name="losses_format">Losses: %1$d</string>
+    <string name="total_format">Total: %1$d</string>
+    <string name="total_hidden">Total: ?</string>
     <string name="how_to_play">How to Play</string>
     <string name="reset_stats">Reset Stats</string>
-    <string name="back_to_menu">Menu</string>
-    <string name="rules_text">Goal\nGet as close to 21 as possible without going over.\n\nCard Values\n• Number cards = face value\n• Jack, Queen, King = 10\n• Ace = 1 or 11 (whichever helps you most)\n\nYour Turn\n• Hit — take another card\n• Stand — keep your current hand\n\nDealer Rules\nThe dealer must hit on 16 or lower and stand on 17 or higher.\n\nWinning\n• Higher hand without busting wins\n• Same total = Push (tie)\n• Going over 21 = Bust (you lose)</string>
+    <string name="reset">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="reset_confirm">Clear all wins and losses?</string>
+    <string name="stats_reset">Stats reset</string>
+    <string name="about_title">About 21 Classic</string>
+    <string name="about_body">21 Classic is a single-player Blackjack practice app for COMP3074.\n\nTeam\n• Austin Samms\n• Landon Swales\n• Hunter Lusk\n\No real-money gambling. Offline practice only.</string>
+    <string name="rules_text">Goal\nGet as close to 21 as possible without going over.\n\nCard Values\n• Number cards = face value\n• Jack, Queen, King = 10\n• Ace = 1 or 11 (whichever helps most)\n\nYour Turn\n• Hit — take another card\n• Stand — keep your current hand\n\nDealer Rules\nThe dealer hits on 16 or lower and stands on 17 or higher.\n\nWinning\n• Higher hand without busting wins\n• Same total = Push (tie)\n• Going over 21 = Bust (you lose)\n\nProgress is saved locally between sessions.</string>
 </resources>
